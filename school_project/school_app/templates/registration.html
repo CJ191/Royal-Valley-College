@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Registration | Royal Valley College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .signup-card {
+            max-width: 600px;
+            margin: 30px auto; 
+            padding: 30px;
+            background: rgba(255, 254, 254, 0.576);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+        
+    </style>
+</head>
+<body class="signup-body">
+    
+    <div class="container">
+        <div class="signup-card">
+            
+            <img src="{% static 'images/school-building.png' %}" alt="School Logo" class="img-fluid">
+            <h3 class="login-header">Royal Valley College - New Registration</h3>
+            
+            <form action="" method="post" class="text-start">
+                {% csrf_token %}
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_fname" class="form-label">First Name</label>
+                        <input type="text" id="id_fname" class="form-control" name="fname" placeholder="Enter First Name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_lname" class="form-label">Last Name</label>
+                        <input type="text" id="id_lname" class="form-control" name="lname" placeholder="Enter Last Name" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_age" class="form-label">Age</label>
+                        <input type="number" id="id_age" class="form-control" name="age" placeholder="Enter Your Age" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="id_phone" class="form-control" name="phone" placeholder="Enter Phone Number" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="id_email" class="form-label">Email</label>
+                    <input type="email" id="id_email" class="form-control" name="email" placeholder="Enter Your Email" required>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_uname" class="form-label">User Name</label>
+                        <input type="text" id="id_uname" class="form-control" name="uname" placeholder="Choose a User Name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_pswd" class="form-label">Password</label>
+                        <input type="password" id="id_pswd" class="form-control" name="pswd" placeholder="Create Password" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_utype" class="form-label">Select User Type</label>
+                        <select name="utype" id="id_utype" class="form-select" required>
+                            <option value="Student">Student</option>
+                            <option value="Teacher">Teacher</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_quali" class="form-label">Qualification</label>
+                        <input type="text" id="id_quali" class="form-control" name="qauli" placeholder="Enter Your Current Qualification" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label for="id_dept" class="form-label">Select Department</label>
+                    <select name="dept" id="id_dept" class="form-select" required>
+                        <option value="" disabled selected>--- Choose Department ---</option> 
+                        {% for i in dep %}
+                            <option value="{{ i.id }}">{{ i.department_name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <input type="submit" class="btn btn-success btn-lg w-75" value="Register">
+                </div>
+                <div class="d-flex justify-content-center align-items-center pt-2">
+                    <a class="btn btn-outline-secondary mt-2" href="/index/">
+                        <i class="bi bi-arrow-left-circle-fill me-2"></i>Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

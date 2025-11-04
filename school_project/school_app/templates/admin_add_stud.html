@@ -1,0 +1,172 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students | Royal Valley College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="admin-body">
+    
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="#">Royal Valley</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="collapse1">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                    <a class="nav-link badge rounded-pill text-bg-light me-2" href="/logout/">Log Out</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <div class="container">
+        <h1 class="depart-header">Students Details</h1>
+
+        <table class="table table-bordered table-striped dept-table">
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+                <th>Qualification</th>
+                <th>Department</th>
+                <th>Approve</th>
+                <th>Reject</th>
+            </tr>
+            {% for i in data %}
+            <tr>
+                <td>{{ i.stud_id.first_name }}</td>
+                <td>{{ i.stud_id.last_name }}</td>
+                <td>{{ i.age }}</td>
+                <td>{{ i.stud_id.email }}</td>
+                <td>{{ i.phone }}</td>
+                <td>{{ i.qualification }}</td>
+                <td>{{ i.department_id.department_name }}</td>
+                <td class="stud-admin-a"><a href="/approve_stud/{{i.id}}" class="btn">
+                        <i class="bi bi-check-circle icon-default-a"></i>
+                        <i class="bi bi-check-circle-fill icon-hover-a"></i>
+                    </a>
+                </td>
+                <td class="stud-admin-b"><a href="/stud_del/{{i.id}}" class="btn">
+                    <i class="bi bi-x-circle icon-default-b"></i>
+                    <i class="bi bi-x-circle-fill icon-hover-b"></i>
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        <a class="login-a" href="/admin_stud/"><i class="bi bi-arrow-left-circle-fill"></i>Back</a>
+    </div>
+    
+    <script src="{% static 'script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Approvals | Royal Valley College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .action-cell {
+            text-align: center;
+            width: 80px;
+        }
+    </style>
+</head>
+<body class="admin-body">
+    
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="#">Royal Valley</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-controls="collapse1" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapse1">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item">
+                        <a class="nav-link badge rounded-pill text-bg-light me-2" href="/logout/">Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <h1 class="depart-header text-center">Student Account Requests</h1>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover shadow-sm align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Qualification</th>
+                        <th>Department</th>
+                        <th class="action-cell">Approve</th>
+                        <th class="action-cell">Reject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>{{ i.stud_id.first_name }}</td>
+                        <td>{{ i.stud_id.last_name }}</td>
+                        <td>{{ i.age }}</td>
+                        <td>{{ i.stud_id.email }}</td>
+                        <td>{{ i.phone }}</td>
+                        <td>{{ i.qualification }}</td>
+                        <td>{{ i.department_id.department_name }}</td>
+                        
+                        <td class="action-cell">
+                            <a href="/approve_stud/{{i.id}}" class="btn btn-sm btn-outline-success" title="Approve Student">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </a>
+                        </td>
+                        
+                        <td class="action-cell">
+                            <a href="/stud_del/{{i.id}}" class="btn btn-sm btn-outline-danger" title="Reject Student (Delete)">
+                                <i class="bi bi-x-circle-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">No pending student requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end align-items-center mt-4">
+            <a class="btn btn-outline-secondary" href="/admin_teach/">
+                <i class="bi bi-arrow-left-circle-fill me-2"></i>Back
+            </a>
+        </div>
+    </div>
+    
+    <script src="{% static 'script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

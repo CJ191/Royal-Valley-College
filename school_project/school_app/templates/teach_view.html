@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Details | Royal Valley College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        .details-card {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="admin-body">
+    
+    <nav class="navbar navbar-expand-lg sticky-top navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="#">Royal Valley</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-controls="collapse1" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="collapse1">
+                <ul class="navbar-nav ms-auto me-3">
+                    <li class="nav-item">
+                        <a class="nav-link badge rounded-pill text-bg-light me-2" href="/logout/">Log Out</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="stud-head mb-5">{{ firstname }} {{ lastname }}'s Details</h1>
+
+        <div class="details-card">
+            <table class="table table-hover  align-middle" style="max-width: 600px;">
+                <tbody>
+                    <tr>
+                        <th>First Name : </th>
+                        <td>{{ user.first_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Last Name : </th>
+                        <td>{{ user.last_name }}</td>
+                    </tr>
+                    <tr>
+                        <th>Age : </th>
+                        <td>{{  teach.age }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email : </th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>Phone Number : </th>
+                        <td>{{ teach.phone }}</td>
+                    </tr>
+                    <tr>
+                        <th>Qualification : </th>
+                        <td>{{ teach.qualification }}</td>
+                    </tr>
+                    <tr>
+                        <th>Department : </th>
+                        <td>{{ teach.department_id.department_name }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="d-flex justify-content-between mt-4">
+            <a class="btn btn-outline-secondary" href="/teacher/">
+                <i class="bi bi-arrow-left-circle-fill me-2"></i>Back to Dashboard
+            </a>
+
+            <a href="/teach_edit/" class="btn btn-success">
+                <i class="bi bi-pencil-square me-2"></i>Edit Profile
+            </a>
+        </div>
+        </div>
+        
+        
+    </div>
+    
+    <script src="{% static 'script.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Valley College</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <script src="{% static 'script.js' %}"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    
+    <!-- Navbar Section -->
+
+    <nav id="scrollspy" class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand ms-3" href="/index/">Royal Valley</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+        <div class="collapse navbar-collapse" id="collapse1">
+            <ul class="navbar-nav me-3">
+                <li class="nav-item">
+                    <a class="nav-link active badge rounded-pill text-bg-light me-2" href="/index/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link badge rounded-pill text-bg-light me-2" href="#about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link badge rounded-pill text-bg-light me-2" href="#gallery">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link badge rounded-pill text-bg-light me-2" href="#contact">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link badge rounded-pill text-bg-light me-2" href="/login/">Log In</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div data-bs-spy="scroll" data-bs-target="#scrollspy" data-bs-smooth-scroll="true" tabindex="0">
+
+    <!-- Main Section -->     
+
+    <div class="container-fluid main-content">  
+        <h1 class="main-h1">Welome to Our Royal Valley College</h1>
+        <p class="main-p">Where learning meets creativity and excellence. <br>
+            Shape your future with us_explore our programs and community!
+        </p>
+        <button class="btn btn-main"><a href="#contact" class="text-light" style="text-decoration: none;">Learn More</a></button>
+    </div>
+
+    <!-- Features Section -->
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-icon">🎓</div>
+                <h1 class="feature-title">Quality Education</h1>
+                <p class="feature-def">Experienced faculty and dynamic curriculum for every age group.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🌟</div>
+                <h1 class="feature-title">Student Success</h1>
+                <p class="feature-def">Personalized learning path and 100% focus on student achievement.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🤝</div>
+                <h1 class="feature-title">Community Events</h1>
+                <p class="feature-def">Engage in creative clubs, festivals, and social activities year-round.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+
+    <section id="about">
+        <div class="container-fluid">
+            <div class="about">
+                <p class="about-p">
+                    Royal Valley College is a premier institution dedicated to academic excellence,
+                    innovative learning, and holistic student development. Established with a vision to
+                    empower young minds, our college blends rigorous curriculum, world-class faculty,
+                    and a vibrant campus environment to help students unlock their full potential.
+                </p>
+                <p class="about-p">
+                    At Royal Valley College, we offer a wide range of undergraduate and postgraduate 
+                    programs across diverse fields, including science, arts, commerce, and technology.
+                    Our commitment to quality education is reflected in state-of-the-art classrooms,
+                    advanced laboratories, and career-oriented training modules that prepare students
+                    for success in a global landscape.
+                </p>
+                <p class="about-p">
+                    Our campus is more than just a place to learn—it's a thriving community
+                    where aspiring leaders, thinkers, and innovators come together.
+                    Through various clubs, cultural events, and social initiatives, we nurture talent,
+                    encourage creativity, and foster values of leadership and teamwork.
+                </p>
+                <p class="about-p">
+                    With a strong track record of placements, industry partnerships, and research initiatives,
+                    Royal Valley College stands as a beacon of opportunity and growth for students ready
+                    to make a difference in the world. Join us and become a part of our legacy of excellence!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+
+    <section id="gallery">
+        <div class="row g-0">
+            <div class="col-4">
+                <div class="card" style="margin-left: 190px;">
+                    <img src="{% static 'images/Computer Labs.png' %}" class="card-img" alt="Computer Lab">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card" style="margin-left: 90px;">
+                    <img src="{% static 'images/Science Lab.png' %}" class="card-img" alt="Science Lab">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card">
+                    <img src="{% static 'images/Lecture Hall.png' %}" class="card-img" alt="Lecture Hall">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card" style="margin-left: 190px;">
+                    <img src="{% static 'images/Sports Complex.png' %}" class="card-img" alt="Sports Complex">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card" style="margin-left: 90px;">
+                    <img src="{% static 'images/Cafeteria.png' %}" class="card-img" alt="Cafeteria">
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="card">
+                    <img src="{% static 'images/Campus Grounds.png' %}" class="card-img" alt="Campus Grounds">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!----- Contact-content ----->
+
+    <section id="contact" class="py-3 text-center">
+        <div class="container contact">
+            <h2 class="contact-head">Get in Touch</h2>
+                <div class="row contact-row">
+                    <div class="col-lg-6">
+                        <form class="contact-form" id="ContactForm">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-lg-6">
+                                    <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+                                </div> 
+                            </div><br>
+                            <textarea class="form-control" name="message" placeholder="Your Message" required></textarea><br>
+                            <button type="submit" class="btn btn-success w-100">Send Message</button>
+                        </form>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="contact-info">
+                            <h4 class="d-flex justify-content-center">Contact Information</h4>
+                                <span class="d-flex justify-content-start info">Feel free to reach out to us for inquiries.</span><br>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-3 d-flex justify-content-start">
+                                            <i class="bi bi-geo-alt-fill text-danger me-3 ms-1"></i>
+                                            <span>Kozhikode, Kerala, India</span>
+                                        </li>
+                                        <li class="mb-3 d-flex justify-content-start">
+                                            <i class="bi bi-envelope-fill text-secondary me-3 ms-1"></i>
+                                            <span>info@royalvalleycollege.edu</span>
+                                        </li>
+                                        <li class="mb-3 d-flex justify-content-start">
+                                            <i class="bi bi-telephone-fill text-primary me-3 ms-1"></i>
+                                            <span>+91 12345 67890</span>
+                                        </li>
+                                    </ul>
+                        </div>
+                    </div>
+                </div>
+        </div><br><br><br>
+    </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
